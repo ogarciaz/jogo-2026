@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUDOKU MASTER</title>
+    <link rel="stylesheet" href="/Sprints/game.css">
+    <style>
+        /* VERIFICAÇÃO DE IDADE */
+        .age-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .age-modal {
+            background: #2a2318;
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            border: 2px solid #d4a52a;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .age-modal h2 {
+            color: #d4a52a;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .age-modal p {
+            color: #b8a47c;
+            margin-bottom: 1.5rem;
+        }
+
+        .age-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .age-btn {
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .age-btn-sim {
+            background: #d4a52a;
+            color: #1f1a10;
+        }
+
+        .age-btn-sim:hover {
+            background: #c49b1f;
+            transform: scale(1.05);
+        }
+
+        .age-btn-nao {
+            background: #dc2626;
+            color: white;
+        }
+
+        .age-btn-nao:hover {
+            background: #b91c1c;
+            transform: scale(1.05);
+        }
+
+        .conteudo-borrado {
+            filter: blur(8px);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* BOTÃO TEMA */
+        .theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .theme-btn {
+            background: #d4a52a;
+            color: #1f1a10;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* TEMA ESCURO PARA O JOGO */
+        body.tema-escuro {
+            background: #0a0c12;
+        }
+
+        body.tema-escuro header {
+            background: #0a0c12;
+            border-bottom-color: #7c3aed;
+        }
+
+        body.tema-escuro header h1 {
+            color: #7c3aed;
+        }
+
+        body.tema-escuro .presentation,
+        body.tema-escuro nav,
+        body.tema-escuro aside {
+            background: #111318;
+            border-color: #2a2f3a;
+        }
+
+        body.tema-escuro main {
+            background: #0f1117;
+            border-color: #2a2f3a;
+        }
+
+        body.tema-escuro .score-box {
+            background: #1a1d24;
+            border-color: #7c3aed;
+        }
+
+        body.tema-escuro .score-value {
+            color: #7c3aed;
+        }
+
+        body.tema-escuro .back-button {
+            background: #7c3aed;
+        }
+
+        body.tema-escuro .back-button:hover {
+            background: #a855f7;
+        }
+
+        body.tema-escuro .theme-btn {
+            background: #7c3aed;
+            color: white;
+        }
+
+        body.tema-escuro .age-modal {
+            background: #1a1d24;
+            border-color: #7c3aed;
+        }
+
+        body.tema-escuro .age-modal h2 {
+            color: #7c3aed;
+        }
+
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- VERIFICAÇÃO DE IDADE -->
+    <div id="ageOverlay" class="age-overlay">
+        <div class="age-modal">
+            <h2>🔞 Verificação de Idade</h2>
+            <p>Este jogo é recomendado para maiores de 13 anos.<br>Você tem 13 anos ou mais?</p>
+            <div class="age-buttons">
+                <button class="age-btn age-btn-sim" onclick="verificarIdade(true)">SIM, TENHO 13+</button>
+                <button class="age-btn age-btn-nao" onclick="verificarIdade(false)">NÃO, SOU MENOR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div id="conteudoPrincipal">
+        <a href="TelaInicial.html" class="back-button">← Voltar</a>
+        
+        <header>
+            <h1>🎮 SUDOKU</h1>
+            <p>jogo de raciocínio</p>
+        </header>
+
+        <div class="presentation">
+            <p> Complete o tabuleiro com números de 1 a 9 sem repetir nas linhas, colunas e quadrantes. Quanto mais acertos, maior sua pontuação!</p>
+        </div>
+
+        <div class="game-container">
+            <nav></nav>
+
+            <main>
+                <div class="game-wrapper">
+                    <iframe id="sudoku-game" src="game/game.html" title="Sudoku Game"></iframe>
+                </div>
+            </main>
+
+            <aside>
+                <div class="score-box">
+                    <div class="score-label">⭐ PONTUAÇÃO</div>
+                    <div class="score-value" id="pontuacao">0</div>
+                </div>
+            </aside>
+        </div>
+
+        <footer></footer>
+    </div>
+
+    <!-- BOTÃO DE TEMA -->
+    <div class="theme-toggle">
+        <button class="theme-btn" id="temaBtn" onclick="alternarTema()">🌙</button>
+    </div>
+
+    <script>
+        // VERIFICAÇÃO DE IDADE
+        function verificarIdade(maiorDe13) {
+            const overlay = document.getElementById('ageOverlay');
+            const conteudo = document.getElementById('conteudoPrincipal');
+            
+            if (maiorDe13) {
+                overlay.style.display = 'none';
+                conteudo.classList.remove('conteudo-borrado');
+            } else {
+                overlay.style.display = 'none';
+                conteudo.classList.add('conteudo-borrado');
+                alert('⚠️ Este jogo é recomendado para maiores de 13 anos. Volte quando tiver 13 anos ou mais!');
+            }
+        }
+
+        // TEMA ESCURO/CLARO
+        let temaSalvo = localStorage.getItem('tema');
+        
+        function aplicarTema() {
+            if (temaSalvo === 'escuro') {
+                document.body.classList.add('tema-escuro');
+                document.getElementById('temaBtn').textContent = '☀️';
+            } else {
+                document.body.classList.remove('tema-escuro');
+                document.getElementById('temaBtn').textContent = '🌙';
+            }
+        }
+        
+        function alternarTema() {
+            const body = document.body;
+            const btn = document.getElementById('temaBtn');
+            
+            if (body.classList.contains('tema-escuro')) {
+                body.classList.remove('tema-escuro');
+                btn.textContent = '🌙';
+                localStorage.setItem('tema', 'claro');
+                temaSalvo = 'claro';
+            } else {
+                body.classList.add('tema-escuro');
+                btn.textContent = '☀️';
+                localStorage.setItem('tema', 'escuro');
+                temaSalvo = 'escuro';
+            }
+        }
+        
+        aplicarTema();
+
+        // PONTUAÇÃO
+        const pontuacaoEl = document.getElementById('pontuacao');
+        let pontuacaoAtual = 0;
+        
+        function atualizarPontuacao(pontos) {
+            pontuacaoAtual = pontos;
+            pontuacaoEl.textContent = pontuacaoAtual;
+            console.log(`Pontuação atualizada: ${pontuacaoAtual} pontos`);
+        }
+        
+        window.addEventListener('message', function(event) {
+            const gameFrame = document.getElementById('sudoku-game');
+            
+            if (event.source === gameFrame.contentWindow) {
+                const dados = event.data;
+                console.log('📊 Dados recebidos do jogo:', dados);
+                
+                if (dados.pontos !== undefined) {
+                    atualizarPontuacao(dados.pontos);
+                }
+                if (typeof dados === 'number') {
+                    atualizarPontuacao(dados);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
